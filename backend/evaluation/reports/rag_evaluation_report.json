@@ -1,0 +1,83 @@
+{
+    "project": "DocuMindAI",
+    "evaluation_date": "2026-12-02T11:08:50.154397",
+    "document": "DocuMindAI_Long_Test_Document_15_Pages.pdf",
+    "conversation_id": 15,
+    "metrics": {
+        "total_questions": 12,
+        "successful_questions": 0,
+        "failed_questions": 12,
+        "answerable_questions": 0,
+        "unanswerable_questions": 0,
+        "page_hit_rate": null,
+        "average_page_recall": null,
+        "average_keyword_coverage": null,
+        "unanswerable_abstention_rate": null,
+        "average_relevance_score": null,
+        "average_faithfulness_score": null,
+        "successful_quality_evaluations": 0,
+        "average_response_time_seconds": null
+    },
+    "results": [
+        {
+            "id": 1,
+            "question": "What is the difference between AI and Machine Learning?",
+            "error": "503 Server Error: Service Unavailable for url: http://127.0.0.1:8000/ask"
+        },
+        {
+            "id": 2,
+            "question": "What are the three main types of Machine Learning?",
+            "error": "503 Server Error: Service Unavailable for url: http://127.0.0.1:8000/ask"
+        },
+        {
+            "id": 3,
+            "question": "What is data leakage and how can it be prevented?",
+            "error": "503 Server Error: Service Unavailable for url: http://127.0.0.1:8000/ask"
+        },
+        {
+            "id": 4,
+            "question": "Explain the training process of a neural network.",
+            "error": "503 Server Error: Service Unavailable for url: http://127.0.0.1:8000/ask"
+        },
+        {
+            "id": 5,
+            "question": "What techniques are used to prevent overfitting?",
+            "error": "503 Server Error: Service Unavailable for url: http://127.0.0.1:8000/ask"
+        },
+        {
+            "id": 6,
+            "question": "What are the common applications of CNNs?",
+            "error": "503 Server Error: Service Unavailable for url: http://127.0.0.1:8000/ask"
+        },
+        {
+            "id": 7,
+            "question": "Why are LSTM and GRU used in sequence models?",
+            "error": "503 Server Error: Service Unavailable for url: http://127.0.0.1:8000/ask"
+        },
+        {
+            "id": 8,
+            "question": "Explain how self-attention works in Transformers.",
+            "error": "503 Server Error: Service Unavailable for url: http://127.0.0.1:8000/ask"
+        },
+        {
+            "id": 9,
+            "question": "What metrics are used for classification and regression?",
+            "error": "503 Server Error: Service Unavailable for url: http://127.0.0.1:8000/ask"
+        },
+        {
+            "id": 10,
+            "question": "Explain the complete RAG pipeline.",
+            "error": "503 Server Error: Service Unavailable for url: http://127.0.0.1:8000/ask"
+        },
+        {
+            "id": 11,
+            "question": "What is the difference between data drift and concept drift?",
+            "error": "503 Server Error: Service Unavailable for url: http://127.0.0.1:8000/ask"
+        },
+        {
+            "id": 12,
+            "question": "Which programming language was used to build the neural network experiments in the document?",
+            "error": "503 Server Error: Service Unavailable for url: http://127.0.0.1:8000/ask"
+        }
+    ]
+}

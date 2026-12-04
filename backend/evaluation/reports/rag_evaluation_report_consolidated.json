@@ -1,0 +1,36 @@
+
+{
+  "project": "DocuMindAI",
+  "evaluation_date": "2026-12-02",
+  "document": "DocuMindAI_Long_Test_Document_15_Pages.pdf",
+  "evaluation_type": "Combined historical automated and manual verification",
+  "automated_evaluation": {
+    "source": "Earlier recorded 11-question successful run",
+    "total_questions": 11,
+    "successful_questions": 11,
+    "failed_questions": 0,
+    "page_hit_rate": 1.0,
+    "average_page_recall": 0.955,
+    "average_keyword_coverage": 0.57,
+    "average_relevance_score": 4.82,
+    "average_faithfulness_score": 4.45,
+    "average_response_time_seconds": 12.24,
+    "note": "Historical results recovered from the recorded evaluation summary, not from a preserved raw report."
+  },
+  "manual_verification": {
+    "question_id": 12,
+    "question": "Which programming language was used to build the neural network experiments in the document?",
+    "result": "PASS",
+    "expected_behavior": "The system should abstain when the answer is not available in the document.",
+    "observed_answer": "The uploaded documents do not specify which programming language was used to build the neural network experiments.",
+    "note": "Verified separately through the DocuMindAI frontend. Not part of the 11-question automated evaluation."
+  },
+  "latest_full_run": {
+    "total_questions": 12,
+    "successful_questions": 0,
+    "failed_questions": 12,
+    "status": "API quota failure",
+    "note": "All requests returned HTTP 503 because Groq and Gemini quotas were exhausted. These are API failures, not evidence of incorrect RAG answers."
+  },
+  "overall_status": "Core RAG pipeline verified; automated evaluation partially documented; full 12-question automated run not completed successfully."
+}
