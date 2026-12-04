@@ -13,11 +13,16 @@ from pytesseract import Output
 # ==========================================
 # TESSERACT CONFIGURATION
 # ==========================================
+import os
 
-pytesseract.pytesseract.tesseract_cmd = (
-    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-)
+tesseract_cmd = os.getenv("TESSERACT_CMD")
 
+if tesseract_cmd:
+    pytesseract.pytesseract.tesseract_cmd = tesseract_cmd
+elif os.name == "nt":
+    pytesseract.pytesseract.tesseract_cmd = (
+        r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    )
 
 # ==========================================
 # TEXT CLEANING
