@@ -56,10 +56,10 @@ DocuMind AI transforms static PDF documents into interactive learning and knowle
 | Backend | Python, FastAPI |
 | Database | SQLite |
 | AI / LLM | Gemini, Groq, OpenRouter |
-| Embeddings | Sentence Transformers |
+| Embeddings | Gemini Embedding API |
 | Vector Search | FAISS |
-| Reranking | Cross-Encoder |
-| PDF Processing | PyMuPDF |
+| Reranking | 	FAISS Similarity Scoring |
+| PDF Processing | PyMuPDF, Tesseract OCR |
 | Authentication | JWT |
 | API Communication | Axios |
 
@@ -114,10 +114,10 @@ DocuMind AI uses Retrieval-Augmented Generation to answer questions using inform
 1. **Document Upload:** The user uploads a PDF.
 2. **Text Extraction:** PyMuPDF extracts text from the PDF.
 3. **Text Chunking:** Extracted text is divided into smaller overlapping chunks.
-4. **Embedding Generation:** Sentence Transformers convert text chunks into numerical embeddings.
+4. **Embedding Generation:** Gemini Embedding API converts text chunks into numerical embeddings.
 5. **Vector Storage:** FAISS stores the embeddings for efficient similarity search.
 6. **Semantic Retrieval:** Relevant chunks are retrieved based on the user's question.
-7. **Reranking:** A Cross-Encoder reranks retrieved chunks based on relevance.
+7. **Relevance Ranking:** Retrieved chunks are ranked using FAISS similarity scores.
 8. **Answer Generation:** The selected context is passed to an LLM to generate a contextual answer.
 
 ## 📁 Project Structure

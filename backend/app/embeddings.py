@@ -1,15 +1,29 @@
-from sentence_transformers import SentenceTransformer
 
+import os
+import numpy as np
+from google import genai
+from google.genai import types
 
-# Load the embedding model
-model = SentenceTransformer("all-MiniLM-L6-v2")
-
+client = genai.Client(
+    api_key=os.getenv("GEMINI_API_KEY")
+)
 
 def generate_embeddings(texts):
+    if not texts:
+        return np.array([])
 
-    embeddings = model.encode(
-        texts,
-        convert_to_numpy=True
+    response = client.models.embed_content(
+        model="gemini-embedding-001",
+        contents=texts,
+        config=types.EmbedContentConfig(
+            task_type="SEMANTIC_SIMILARITY",
+            output_dimensionality=768
+        )
     )
 
-    return embeddings
+    embeddings = [
+        embedding.values
+        for embedding in response.embeddings
+    ]
+
+    return np.array(embeddings, dtype=np.float32)

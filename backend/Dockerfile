@@ -15,6 +15,8 @@ ENV TESSERACT_CMD=/usr/bin/tesseract
 
 # Install Python dependencies
 COPY requirements.txt .
+
+# Install remaining dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy backend application
