@@ -1042,16 +1042,14 @@ def ask_question(
         raise
 
     except Exception as error:
+       import traceback
+       print("Question processing error:")
+       traceback.print_exc()
 
-        print(
-            "Question processing error:",
-            str(error)
-        )
-
-        raise HTTPException(
-            status_code=500,
-            detail="Unable to process your question."
-        )
+       raise HTTPException(
+        status_code=500,
+        detail="Unable to process your question."
+    )
 
 
 # --------------------------------------------------

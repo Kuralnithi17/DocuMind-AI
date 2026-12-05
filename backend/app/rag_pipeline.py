@@ -346,9 +346,47 @@ def run_rag_pipeline(
 
             if stored_data is not None:
 
-                print("Loading existing vector store:", filename)
+               print("Loading existing vector store:", filename)
 
-                index, chunks = stored_data
+               index, chunks = stored_data
+
+    # Check whether the stored index matches
+    # the current Gemini embedding dimension.
+               current_dimension = query_embedding.shape[1]
+
+               if index.d != current_dimension:
+
+                  print(
+            f"Embedding dimension mismatch for {filename}."
+        )
+
+                  print("Old dimension:", index.d)
+                  print("New dimension:", current_dimension)
+
+                  print("Rebuilding vector store...")
+
+                  step_start = time.time()
+
+                  texts = [
+            chunk["text"]
+            for chunk in chunks
+        ]
+
+                  embeddings = generate_embeddings(texts)
+
+                  index = create_vector_store(embeddings)
+
+                  save_vector_store(
+            index,
+            chunks,
+            pdf_path,
+            user_id
+        )
+
+                  print(
+            f"Vector store rebuilt in "
+            f"{time.time() - step_start:.2f}s"
+        )
 
             else:
 

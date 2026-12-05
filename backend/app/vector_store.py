@@ -126,6 +126,19 @@ def search_vector_store(
     if query_embedding.ndim == 1:
         query_embedding = query_embedding.reshape(1, -1)
 
+    print("--------------------------------")
+    print("FAISS index dimension:", index.d)
+    print("Query embedding dimension:", query_embedding.shape[1])
+    print("Number of stored vectors:", index.ntotal)
+    print("--------------------------------")
+
+    if query_embedding.shape[1] != index.d:
+        raise ValueError(
+            f"Embedding dimension mismatch: "
+            f"FAISS index={index.d}, "
+            f"query={query_embedding.shape[1]}"
+        )
+
     faiss.normalize_L2(query_embedding)
 
     top_k = min(top_k, index.ntotal)
@@ -152,4 +165,3 @@ def search_vector_store(
         })
 
     return results
-
